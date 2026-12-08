@@ -1,5 +1,5 @@
 :root {
-  /* Nexora brand palette — single swap point for the v3 redesign.
+  /* Rebel 21 Agent brand palette — single swap point for the v3 redesign.
      Logo assets: public/logos/app-logo.svg (mark), src-tauri/icons/ (app icon). */
   --brand-teal: #14b8a6;
   --brand-violet: #8b5cf6;
@@ -10269,11 +10269,11 @@ body.wx-col-resizing * {
   background: rgba(239, 68, 68, 0.16);
 }
 
-/* ===== Nexora theme system (pixel / teal / kertas) =====
+/* ===== Rebel 21 Agent theme system (pixel / teal / kertas) =====
    Palette + logo swap points: this block (vars) + public/logos/theme-*.svg.
    Default style constant: DEFAULT_APP_STYLE in src/main.ts. */
 @font-face {
-  font-family: "NexoraPixel";
+  font-family: "Rebel21Pixel";
   src: url("/fonts/press-start-2p.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
@@ -10442,7 +10442,7 @@ body.wx-col-resizing * {
   --radius-pill: 8px;
   --shadow-card: 4px 4px 0 rgba(3, 7, 18, 0.45);
   --shadow-card-hover: 6px 6px 0 rgba(3, 7, 18, 0.5);
-  --heading-font: "NexoraPixel", ui-monospace, monospace;
+  --heading-font: "Rebel21Pixel", ui-monospace, monospace;
   --rail-bg: #131f3d;
   --rail-hover: #1b2748;
   --rail-active: #232f57;

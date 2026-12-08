@@ -2611,7 +2611,7 @@ fn ensure_cue_callback_scheme_registered(app_data_dir: &Path) -> Result<(), Stri
 
   let relay_dir = app_data_dir.join("cue-relay");
   let _ = std::fs::create_dir_all(&relay_dir);
-  let relay_app = relay_dir.join("Nexora.app");
+  let relay_app = relay_dir.join("Rebel 21 Agent.app");
   let plist_path = relay_app.join("Contents/Info.plist");
   let marker_path = relay_app.join("Contents/Resources/relay-version");
   if relay_app.exists()
@@ -2655,8 +2655,8 @@ fn ensure_cue_callback_scheme_registered(app_data_dir: &Path) -> Result<(), Stri
     r#"[{"CFBundleURLName":"Cue Auth Callback","CFBundleURLSchemes":["cuedev"]}]"#;
   let plutil_args: [&[&str]; 5] = [
     &["-replace", "CFBundleIdentifier", "-string", "com.ldjx.accountmanager.cue-relay"],
-    &["-replace", "CFBundleName", "-string", "Nexora"],
-    &["-replace", "CFBundleDisplayName", "-string", "Nexora"],
+    &["-replace", "CFBundleName", "-string", "Rebel 21 Agent"],
+    &["-replace", "CFBundleDisplayName", "-string", "Rebel 21 Agent"],
     &["-replace", "LSUIElement", "-bool", "true"],
     &["-replace", "CFBundleURLTypes", "-json", url_types_json],
   ];
@@ -2975,9 +2975,9 @@ where
               return;
             }
             #[cfg(target_os = "android")]
-            let body_html = "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Nexora</title></head><body style=\"font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:64px 20px;color:#111\"><h3>Otorisasi Hark selesai</h3><p style=\"color:#666;margin-bottom:20px\">Kembali otomatis ke Nexora…</p><a href=\"hark-desktop://oauth-done\" style=\"display:inline-block;padding:10px 22px;background:#07c160;color:#fff;border-radius:8px;text-decoration:none;font-weight:600\">Ketuk untuk kembali ke Nexora</a><script>try{window.location.replace('hark-desktop://oauth-done');}catch(e){}setTimeout(function(){window.close()},500);</script></body></html>";
+            let body_html = "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Rebel 21 Agent</title></head><body style=\"font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:64px 20px;color:#111\"><h3>Otorisasi Hark selesai</h3><p style=\"color:#666;margin-bottom:20px\">Kembali otomatis ke Rebel 21 Agent…</p><a href=\"hark-desktop://oauth-done\" style=\"display:inline-block;padding:10px 22px;background:#07c160;color:#fff;border-radius:8px;text-decoration:none;font-weight:600\">Ketuk untuk kembali ke Rebel 21 Agent</a><script>try{window.location.replace('hark-desktop://oauth-done');}catch(e){}setTimeout(function(){window.close()},500);</script></body></html>";
             #[cfg(not(target_os = "android"))]
-            let body_html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Nexora</title></head><body style=\"font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:64px 20px;color:#111\"><h3>Otorisasi Hark selesai</h3><p style=\"color:#666\">Sedang kembali ke Nexora, Anda dapat menutup halaman ini.</p><script>setTimeout(function(){window.close()},500)</script></body></html>";
+            let body_html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Rebel 21 Agent</title></head><body style=\"font-family:-apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:64px 20px;color:#111\"><h3>Otorisasi Hark selesai</h3><p style=\"color:#666\">Sedang kembali ke Rebel 21 Agent, Anda dapat menutup halaman ini.</p><script>setTimeout(function(){window.close()},500)</script></body></html>";
             let resp = format!(
               "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nAccess-Control-Allow-Origin: *\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
               body_html.len(),

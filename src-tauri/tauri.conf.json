@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Nexora",
+  "productName": "Rebel 21 Agent",
   "version": "1.1.1",
   "identifier": "com.nexora.satuakunku",
   "build": {

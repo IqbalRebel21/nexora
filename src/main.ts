@@ -451,7 +451,7 @@ const PROVIDER_LOGOS: Record<string, ProviderLogoSpec> = {
   dot: { src: "/logos/dot.png", fullBleed: false },
 };
 
-// Nexora brand refresh: provider chips (swap colors here for the v3 redesign).
+// Rebel 21 Agent brand refresh: provider chips (swap colors here for the v3 redesign).
 const PROVIDER_CHIPS: Record<string, { label: string; bg: string }> = {
   muse: { label: "M", bg: "#f97316" },
   chatgpt: { label: "G", bg: "#0f766e" },
@@ -803,9 +803,8 @@ function styleIsDark(style: AppStyle): boolean {
   return style !== "kertas";
 }
 
-function themeLogoSrc(style: AppStyle = appStyle): string {
-  // Simpel uses the Teal Violet keyhole mark (same as the launcher icon).
-  return style === "simpel" ? "/logos/theme-teal.svg" : `/logos/theme-${style}.svg`;
+function themeLogoSrc(_style: AppStyle = appStyle): string {
+  return "/logos/app-logo.png";
 }
 
 function setAppStyle(style: AppStyle): void {
@@ -1877,7 +1876,7 @@ async function openCommunityModal(force = false): Promise<void> {
 }
 
 function renderAppLogoSvg(className: string): string {
-  return `<img class="${className}" src="${themeLogoSrc()}" alt="Nexora" draggable="false" />`;
+  return `<img class="${className}" src="${themeLogoSrc()}" alt="Rebel 21 Agent" draggable="false" />`;
 }
 
 function renderDesktopLeftRail(state: ManagerSnapshot): string {
@@ -1894,7 +1893,7 @@ function renderDesktopLeftRail(state: ManagerSnapshot): string {
   return `
     <aside class="wx-rail" data-wx-drag="1">
       <div class="wx-rail-drag-spacer" data-wx-drag="1"></div>
-      <div class="wx-rail-brand" data-wx-drag="1" title="${tHtml("Nexora · Pengelola Banyak Akun AI")}">
+      <div class="wx-rail-brand" data-wx-drag="1" title="${tHtml("REBEL 21 AI AGENT · Pengelola Banyak Akun AI")}">
         ${renderAppLogoSvg("wx-rail-brand-img")}
       </div>
       <nav class="wx-rail-nav" aria-label="${tHtml("Navigasi utama")}">
@@ -1928,7 +1927,7 @@ function renderDesktopLeftRail(state: ManagerSnapshot): string {
           <span>${updateState.result?.hasUpdate ? t("Baru") : t("Perbarui")}</span>
           ${updateState.result?.hasUpdate ? `<span class="update-dot" aria-hidden="true"></span>` : ""}
         </button>
-        <button id="community-btn" class="wx-rail-util-btn" title="${tHtml("Tentang Nexora")}" type="button">
+        <button id="community-btn" class="wx-rail-util-btn" title="${tHtml("Tentang Rebel 21 Agent")}" type="button">
           ${ICON_COMMUNITY}
           <span>${tHtml("Tentang")}</span>
         </button>
@@ -4195,7 +4194,7 @@ function renderUpdateModal(): string {
         ${bodyHtml}
         <div class="modal-footer">
           <button id="modal-cancel-btn" class="btn" type="button" ${updateState.installing ? "disabled" : ""}>${tHtml("Tutup")}</button>
-          <button id="update-community-btn" class="btn" type="button">${tHtml("Tentang Nexora")}</button>
+          <button id="update-community-btn" class="btn" type="button">${tHtml("Tentang Rebel 21 Agent")}</button>
           ${pageBtn}
           ${primaryBtn}
         </div>
@@ -4244,8 +4243,8 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const logoBody = `
         <div class="community-qr-grid">
           <div class="community-qr-item">
-            <div class="community-qr-label">Nexora</div>
-            <div class="community-qr-frame about-logo-frame"><img src="${themeLogoSrc()}" alt="Nexora" class="community-qr-img about-logo-img" /></div>
+            <div class="community-qr-label">Rebel 21 Agent</div>
+            <div class="community-qr-frame about-logo-frame"><img src="${themeLogoSrc()}" alt="Rebel 21 Agent" class="community-qr-img about-logo-img" /></div>
           </div>
           <div class="community-qr-item">
             <div class="community-qr-label">Telegram @NexoraPaper</div>
@@ -4259,13 +4258,13 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     return `
       <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
         <div class="modal-card community-modal-card">
-          <div class="modal-title">${escapeHtml(info?.title || t("Tentang Nexora"))}</div>
+          <div class="modal-title">${escapeHtml(info?.title || t("Tentang Rebel 21 Agent"))}</div>
           <div class="modal-desc">${escapeHtml(info?.subtitle || t("Pengelola banyak akun dalam satu aplikasi — Muse, ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X, dan lainnya"))}</div>
           <div class="community-qr-stage">${logoBody}</div>
           <div class="community-wechat-row">
             <span>${tHtml("Versi: {0}", escapeHtml(appVersion))}</span>
           </div>
-          <div class="community-tip-box">${escapeHtml(info?.aboutText || t("Nexora adalah fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia."))}</div>
+          <div class="community-tip-box">${escapeHtml(info?.aboutText || t("Rebel 21 Agent adalah rebrand dari Nexora, fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia."))}</div>
           <button id="community-open-origin-btn" class="btn mini-test-btn" data-open-url="${escapeHtml(originUrl)}" type="button">${tHtml("Proyek asal")}</button>
           ${info?.updatedAt ? `<div class="modal-hint">${tHtml("Diperbarui: {0}", escapeHtml(info.updatedAt))}</div>` : ""}
           <div class="modal-footer">
@@ -6724,7 +6723,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
         <div class="me-profile-card">
           ${renderAppLogoSvg("me-profile-logo")}
           <div class="me-profile-meta">
-            <div class="me-profile-name">Nexora</div>
+            <div class="me-profile-name">REBEL 21 AI AGENT</div>
             <div class="me-profile-sub">${tHtml("Akun: {0} · Grup: {1} · API/CLI: {2}", state.accounts.length, state.groupChats.length, extCount)}</div>
           </div>
         </div>
@@ -6829,7 +6828,7 @@ function renderMobileMeTab(state: ManagerSnapshot): string {
           <button id="community-btn" class="me-cell" type="button">
             <span class="me-cell-icon">${ICON_COMMUNITY}</span>
             <span class="me-cell-main">
-              <span class="me-cell-label">${tHtml("Komunitas Nexora")}</span>
+              <span class="me-cell-label">${tHtml("Komunitas Rebel 21 Agent")}</span>
               <span class="me-cell-sub">Telegram · Lynk.id · Instagram</span>
             </span>
             <span class="me-cell-arrow">›</span>

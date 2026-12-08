@@ -333,7 +333,7 @@ pub async fn check_for_updates(app: &AppHandle) -> Result<UpdateCheckResult, Str
     current_version: current_version.clone(),
     latest_version: current_version,
     has_update: false,
-    release_notes: "Nexora diperbarui lewat APK baru dari Hana.".to_string(),
+    release_notes: "Rebel 21 Agent diperbarui lewat APK baru.".to_string(),
     pub_date: None,
     download_url: None,
     sha256: None,
@@ -967,10 +967,10 @@ pub struct CommunityQrInfo {
 
 fn static_community_info() -> CommunityQrInfo {
   CommunityQrInfo {
-    title: "Tentang Nexora".to_string(),
+    title: "Tentang Rebel 21 Agent".to_string(),
     subtitle: "Pengelola banyak akun dalam satu aplikasi — Muse, ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X, dan lainnya".to_string(),
     version: env!("CARGO_PKG_VERSION").to_string(),
-    about_text: "Nexora adalah fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia.".to_string(),
+    about_text: "Rebel 21 Agent adalah rebrand dari Nexora, fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia.".to_string(),
     lynk_url: "https://lynk.id/nexorapaper".to_string(),
     instagram_url: "https://instagram.com/nexorapaper".to_string(),
     origin_url: "https://github.com/ldjx7/multi-agent-account-manager".to_string(),

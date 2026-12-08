@@ -34,7 +34,7 @@ use tokio::sync::Mutex;
 use url::Url;
 use uuid::Uuid;
 
-pub const APP_TITLE: &str = "Nexora";
+pub const APP_TITLE: &str = "Rebel 21 Agent";
 const MAX_GROUP_MEMBERS: usize = 30;
 const REVIEW_INLINE_CHAR_LIMIT: usize = 1200;
 const REVIEW_FALLBACK_CHAR_LIMIT: usize = 4500;
@@ -5371,7 +5371,7 @@ impl SessionManager {
     }
     let payload = AiReplyNotificationPayload {
       kind: "test".to_string(),
-      title: "Nexora · Uji notifikasi".to_string(),
+      title: "Rebel 21 Agent · Uji notifikasi".to_string(),
       body: "Notifikasi balasan AI sudah aktif".to_string(),
       provider_id: None,
       account_uuid: None,
@@ -5392,11 +5392,11 @@ impl SessionManager {
           perm = notif.request_permission().unwrap_or(PermissionState::Denied);
         }
         if perm != PermissionState::Granted {
-          return Err("Izin notifikasi sistem belum diberikan, silakan izinkan \"Nexora\" mengirim notifikasi di pengaturan sistem".to_string());
+          return Err("Izin notifikasi sistem belum diberikan, silakan izinkan \"Rebel 21 Agent\" mengirim notifikasi di pengaturan sistem".to_string());
         }
         notif
           .builder()
-          .title("Nexora · Uji notifikasi")
+          .title("Rebel 21 Agent · Uji notifikasi")
           .body("Notifikasi balasan AI sudah aktif")
           .show()
           .map_err(|e| format!("Gagal mengirim notifikasi uji: {e}"))
@@ -9159,7 +9159,7 @@ impl SessionManager {
       return match tokio::time::timeout(std::time::Duration::from_secs(600), rx).await {
         Ok(Ok(res)) => res,
         Ok(Err(_)) => Err("Menunggu callback masuk Cue terputus".to_string()),
-        Err(_) => Err("Menunggu otorisasi browser lebih dari 10 menit; jika nanti mengeklik \"Buka Nexora\" di browser, penulisan tetap akan selesai otomatis".to_string()),
+        Err(_) => Err("Menunggu otorisasi browser lebih dari 10 menit; jika nanti mengeklik \"Buka Rebel 21 Agent\" di browser, penulisan tetap akan selesai otomatis".to_string()),
       };
     }
 
@@ -9199,7 +9199,7 @@ impl SessionManager {
       return match tokio::time::timeout(std::time::Duration::from_secs(600), rx).await {
         Ok(Ok(res)) => res,
         Ok(Err(_)) => Err("Menunggu callback masuk Cue terputus".to_string()),
-        Err(_) => Err("Menunggu otorisasi browser lebih dari 10 menit, silakan kembali ke \"Nexora\" setelah selesai masuk atau tempel Token".to_string()),
+        Err(_) => Err("Menunggu otorisasi browser lebih dari 10 menit, silakan kembali ke \"Rebel 21 Agent\" setelah selesai masuk atau tempel Token".to_string()),
       };
     }
 
@@ -11005,7 +11005,7 @@ impl SessionManager {
           let html = Self::format_dot_oauth_callback_html(
             false,
             "Verifikasi otorisasi gagal",
-            "Callback kekurangan kode otorisasi atau state tidak cocok, silakan kembali ke \"Nexora\" untuk memulai masuk lagi.",
+            "Callback kekurangan kode otorisasi atau state tidak cocok, silakan kembali ke \"Rebel 21 Agent\" untuk memulai masuk lagi.",
           );
           let resp = format!(
             "HTTP/1.1 400 Bad Request\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
@@ -11029,7 +11029,7 @@ impl SessionManager {
             let html = Self::format_dot_oauth_callback_html(
               true,
               "Otorisasi berhasil, tab ini dapat ditutup",
-              "Sinkronisasi kredensial ChatGPT Dot sudah selesai, silakan kembali ke \"Nexora\" untuk melanjutkan obrolan.",
+              "Sinkronisasi kredensial ChatGPT Dot sudah selesai, silakan kembali ke \"Rebel 21 Agent\" untuk melanjutkan obrolan.",
             );
             let resp = format!(
               "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
