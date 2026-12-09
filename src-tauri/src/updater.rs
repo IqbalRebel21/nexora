@@ -974,7 +974,7 @@ fn static_community_info() -> CommunityQrInfo {
     lynk_url: "https://lynk.id/nexorapaper".to_string(),
     instagram_url: "https://instagram.com/nexorapaper".to_string(),
     origin_url: "https://github.com/ldjx7/multi-agent-account-manager".to_string(),
-    telegram_url: "https://t.me/+266Q0t8zab04OTVl".to_string(),
+    telegram_url: "https://t.me/REBEL21AIAGENT".to_string(),
     updated_at: Some("2026-12-05".to_string()),
     source: "bundled".to_string(),
   }

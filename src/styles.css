@@ -8804,6 +8804,12 @@ body,
 }
 
 .community-qr-frame {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 8px;
   border-radius: 10px;
   background: #ffffff;
@@ -8811,8 +8817,9 @@ body,
 }
 
 .community-qr-img {
-  width: 176px;
-  height: 176px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   display: block;
 }
@@ -8824,13 +8831,6 @@ body,
 
 .about-logo-img {
   object-fit: contain;
-}
-
-@media (max-width: 480px) {
-  .community-qr-img {
-    width: 140px;
-    height: 140px;
-  }
 }
 
 .community-qr-placeholder {

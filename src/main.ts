@@ -4239,7 +4239,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const lynkUrl = info?.lynkUrl || "https://lynk.id/nexorapaper";
     const instagramUrl = info?.instagramUrl || "https://instagram.com/nexorapaper";
     const originUrl = info?.originUrl || "https://github.com/ldjx7/multi-agent-account-manager";
-    const telegramUrl = info?.telegramUrl || "https://t.me/+266Q0t8zab04OTVl";
+    const telegramUrl = info?.telegramUrl || "https://t.me/REBEL21AIAGENT";
     const logoBody = `
         <div class="community-qr-grid">
           <div class="community-qr-item">
@@ -4247,10 +4247,10 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
             <div class="community-qr-frame about-logo-frame"><img src="${themeLogoSrc()}" alt="Rebel 21 Agent" class="community-qr-img about-logo-img" /></div>
           </div>
           <div class="community-qr-item">
-            <div class="community-qr-label">Telegram @NexoraPaper</div>
-            <div class="community-qr-frame about-logo-frame"><img src="/telegram-qr.png" alt="Telegram @NexoraPaper" class="community-qr-img about-logo-img" /></div>
-            <div class="modal-hint">${tHtml("Pindai untuk membuka @NexoraPaper")}</div>
-            <button id="community-open-telegram-profile-btn" class="btn mini-test-btn" data-open-url="https://t.me/NexoraPaper" type="button">@NexoraPaper</button>
+            <div class="community-qr-label">Telegram @REBEL21AIAGENT</div>
+            <div class="community-qr-frame about-logo-frame"><img src="/telegram-qr.png" alt="Telegram @REBEL21AIAGENT" class="community-qr-img about-logo-img" /></div>
+            <div class="modal-hint">${tHtml("Pindai untuk membuka @REBEL21AIAGENT")}</div>
+            <button id="community-open-telegram-profile-btn" class="btn mini-test-btn" data-open-url="https://t.me/REBEL21AIAGENT" type="button">@REBEL21AIAGENT</button>
           </div>
         </div>
       `;
