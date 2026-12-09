@@ -4237,7 +4237,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
     const info = modal.data;
     const appVersion = info?.version || "1.1.1";
     const lynkUrl = info?.lynkUrl || "https://lynk.id/nexorapaper";
-    const instagramUrl = info?.instagramUrl || "https://instagram.com/nexorapaper";
+    const instagramUrl = info?.instagramUrl || "https://instagram.com/Rebel21AIAgent";
     const originUrl = info?.originUrl || "https://github.com/ldjx7/multi-agent-account-manager";
     const telegramUrl = info?.telegramUrl || "https://t.me/REBEL21AIAGENT";
     const logoBody = `
@@ -4270,7 +4270,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
           <div class="modal-footer">
             <button id="community-open-telegram-btn" class="btn primary" data-open-url="${escapeHtml(telegramUrl)}" type="button">${tHtml("Gabung grup Telegram")}</button>
             <button id="community-open-lynk-btn" class="btn" data-open-url="${escapeHtml(lynkUrl)}" type="button">${tHtml("Buka toko Lynk.id")}</button>
-            <button id="community-open-instagram-btn" class="btn" data-open-url="${escapeHtml(instagramUrl)}" type="button">Instagram @nexorapaper</button>
+            <button id="community-open-instagram-btn" class="btn" data-open-url="${escapeHtml(instagramUrl)}" type="button">Instagram @Rebel21AIAgent</button>
             <button id="modal-cancel-btn" class="btn" type="button">${tHtml("Tutup")}</button>
           </div>
         </div>

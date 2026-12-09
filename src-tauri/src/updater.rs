@@ -972,7 +972,7 @@ fn static_community_info() -> CommunityQrInfo {
     version: env!("CARGO_PKG_VERSION").to_string(),
     about_text: "Rebel 21 Agent adalah rebrand dari Nexora, fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia.".to_string(),
     lynk_url: "https://lynk.id/nexorapaper".to_string(),
-    instagram_url: "https://instagram.com/nexorapaper".to_string(),
+    instagram_url: "https://instagram.com/Rebel21AIAgent".to_string(),
     origin_url: "https://github.com/ldjx7/multi-agent-account-manager".to_string(),
     telegram_url: "https://t.me/REBEL21AIAGENT".to_string(),
     updated_at: Some("2026-12-05".to_string()),
