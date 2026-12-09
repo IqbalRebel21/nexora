@@ -68,6 +68,7 @@
     "allow-set-app-language",
     "allow-open-official-site",
     "allow-resolve-uuid-conflict",
+    "allow-dismiss-account-error",
     "allow-dismiss-notice",
     "allow-trigger-quota-sync",
     "allow-update-app-settings",
