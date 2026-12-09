@@ -13177,6 +13177,64 @@ impl SessionManager {
     Ok(snap)
   }
 
+  /// Benar-benar menghapus salinan lokal obrolan langsung suatu akun
+  /// (termasuk topik lama). Hanya salinan di perangkat ini yang dihapus;
+  /// riwayat di server, status login, dan cookie tidak disentuh.
+  /// Berbeda dengan clear_direct_chat yang mengarsipkan dulu, di sini
+  /// data tidak lagi disimpan di store lokal.
+  pub async fn delete_direct_chat(
+    self: &Arc<Self>,
+    app: &AppHandle,
+    raw_provider: &str,
+    raw_uuid: &str,
+  ) -> Result<ManagerSnapshot, String> {
+    let provider_id = ProviderId::parse(raw_provider).ok_or_else(|| "Identitas layanan tidak valid".to_string())?;
+    let uuid = normalize_uuid(raw_uuid).ok_or_else(|| "UUID akun tidak valid".to_string())?;
+    if provider_id.is_cue() {
+      self.stop_cue_realtime_listener(&uuid);
+    }
+    let snap = {
+      let mut locked = self.inner.lock().await;
+      let display_label = if provider_id.is_external() {
+        locked
+          .store
+          .external_agents
+          .iter()
+          .find(|e| e.account_key() == AccountKey { provider_id: provider_id.clone(), uuid: uuid.clone() })
+          .map(|e| e.name.clone())
+          .unwrap_or_else(|| "API / CLI".to_string())
+      } else {
+        resolve_provider(&provider_id)
+          .ok_or_else(|| "Konfigurasi layanan yang sesuai tidak ditemukan".to_string())?
+          .info
+          .short_name
+      };
+      if let Some(chat) = locked.store.cue_direct_chats.iter_mut().find(|c| {
+        c.provider_id.as_ref().unwrap_or(&ProviderId::cue()) == &provider_id
+          && c.account_uuid == uuid
+      }) {
+        chat.messages.clear();
+        chat.archived_topics.clear();
+        chat.active_topic_id = None;
+        chat.active_topic_title = None;
+        chat.thread_url = None;
+        chat.last_remote_event_id = None;
+      }
+      if provider_id.is_xiaodou() {
+        locked.xiaodou_pending_clear.insert(AccountKey {
+          provider_id: provider_id.clone(),
+          uuid: uuid.clone(),
+        });
+      }
+      save_store_atomic(&locked.store_path, &locked.store)?;
+      self.mark_store_dirty();
+      locked.notice = Some(format!("Sudah menghapus salinan lokal obrolan {}", display_label));
+      Self::snapshot_from_locked(&locked)
+    };
+    self.emit_snapshot(app, &snap);
+    Ok(snap)
+  }
+
   pub async fn switch_direct_chat_topic(
     self: &Arc<Self>,
     app: &AppHandle,

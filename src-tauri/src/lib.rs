@@ -1056,6 +1056,20 @@ async fn delete_direct_chat_topic(
 }
 
 #[tauri::command]
+async fn delete_direct_chat(
+  app: AppHandle,
+  mgr: State<'_, Arc<SessionManager>>,
+  webview: tauri::Webview,
+  provider_id: String,
+  uuid: String,
+) -> Result<ManagerSnapshot, String> {
+  if webview.label() != "manager" {
+    return Err("Hanya halaman pengelolaan akun yang dapat menghapus obrolan langsung".to_string());
+  }
+  mgr.delete_direct_chat(&app, &provider_id, &uuid).await
+}
+
+#[tauri::command]
 async fn save_prompt_template(
   app: AppHandle,
   mgr: State<'_, Arc<SessionManager>>,
@@ -1998,6 +2012,7 @@ pub fn run() {
       test_reply_notification,
       switch_direct_chat_topic,
       delete_direct_chat_topic,
+      delete_direct_chat,
       save_prompt_template,
       delete_prompt_template,
       add_custom_provider,

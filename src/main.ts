@@ -234,6 +234,7 @@ type ModalMode =
       saving?: boolean;
     }
   | { kind: "delete-group"; group: GroupChatRecord }
+  | { kind: "clear-direct-chat"; providerId: ProviderId; uuid: string; displayName: string }
   | {
       kind: "settings";
       minimizeToTray: boolean;
@@ -3982,7 +3983,7 @@ async function setModal(next: ModalMode): Promise<void> {
     document.querySelector<HTMLTextAreaElement>("#modal-group-context-input")?.focus();
   } else if (next.kind === "settings") {
     document.querySelector<HTMLInputElement>("#modal-shortcut-input")?.focus();
-  } else if (next.kind === "remove" || next.kind === "delete-group") {
+  } else if (next.kind === "remove" || next.kind === "delete-group" || next.kind === "clear-direct-chat") {
     document.querySelector<HTMLButtonElement>("#modal-confirm-btn")?.focus();
   }
 }
@@ -5356,6 +5357,20 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
         <div class="modal-card">
           <div class="modal-title">${tHtml("Hapus grup “{0}”", escapeHtml(modal.group.name))}</div>
           <div class="modal-desc">${tHtml("Ini menghapus grup & riwayat obrolan lokalnya. Akun anggota & riwayat web mereka tetap aman.")}</div>
+          <div class="modal-footer">
+            <button id="modal-cancel-btn" class="btn" type="button">${tHtml("Batal")}</button>
+            <button id="modal-confirm-btn" class="btn danger" type="button">${tHtml("Konfirmasi hapus")}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  if (modal.kind === "clear-direct-chat") {
+    return `
+      <div class="${modalOverlayClass()}" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-title">${tHtml("Bersihkan obrolan “{0}”", escapeHtml(modal.displayName))}</div>
+          <div class="modal-desc">${tHtml("Ini akan menghapus salinan lokal obrolan akun ini (termasuk topik lama). Riwayat di server, status login, dan cookie tidak berubah.")}</div>
           <div class="modal-footer">
             <button id="modal-cancel-btn" class="btn" type="button">${tHtml("Batal")}</button>
             <button id="modal-confirm-btn" class="btn danger" type="button">${tHtml("Konfirmasi hapus")}</button>
@@ -7164,6 +7179,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
 
   const archivedTopics: DirectChatTopic[] = directChat?.archivedTopics ?? [];
   const hasTopics = archivedTopics.length > 0;
+  const canClearDirect = allMessages.length > 0 || hasTopics || Boolean(directChat?.threadUrl);
   const activeTopicTitle = directChat?.activeTopicTitle?.trim() || t("Obrolan saat ini");
   const topicsPopoverHtml =
     directTopicsOpen && (hasTopics || allMessages.length > 0)
@@ -7213,6 +7229,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
           <button id="direct-export-md-btn" class="btn" type="button" title="${tHtml("Ekspor sebagai Markdown")}" ${allMessages.length === 0 ? "disabled" : ""}>${ICON_EXPORT}</button>
           ${hasTopics ? `<div class="direct-topics-wrap"><button id="direct-topics-toggle-btn" class="btn ${directTopicsOpen ? "primary" : ""}" type="button" title="${tHtml("Ganti topik")}">${ICON_HISTORY}<span>${tHtml("Topik ({0})", archivedTopics.length)}</span></button>${topicsPopoverHtml}</div>` : ""}
           <button id="cue-direct-new-topic-btn" class="btn" type="button" ${!canNewTopic || cueStageBusy ? "disabled" : ""}>${tHtml("Obrolan baru")}</button>
+          <button id="direct-clear-chat-btn" class="btn" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${tHtml("Bersihkan obrolan")}</button>
           ${cfg.extraHeaderActionsHtml}
           ${cfg.logoutBtnHtml ?? ""}
         </div>
@@ -7236,6 +7253,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
           <button id="direct-search-toggle-btn" class="wx-hdr-btn icon-only ${directSearchOpen ? "active" : ""}" type="button" title="${tHtml("Cari di obrolan ini")}">${ICON_SEARCH}</button>
           ${hasTopics ? `<div class="direct-topics-wrap"><button id="direct-topics-toggle-btn" class="wx-hdr-btn ${directTopicsOpen ? "active" : ""}" type="button" title="${tHtml("Topik sebelumnya")}">${tHtml("Topik ({0})", archivedTopics.length)}</button>${topicsPopoverHtml}</div>` : ""}
           <button id="cue-direct-new-topic-btn" class="wx-hdr-btn" type="button" ${!canNewTopic || cueStageBusy ? "disabled" : ""}>${tHtml("Obrolan baru")}</button>
+          <button id="direct-clear-chat-btn" class="wx-hdr-btn icon-only" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${ICON_TRASH}</button>
           ${cfg.extraHeaderActionsHtml}
           ${cfg.logoutBtnHtml ?? ""}
           ${cfg.isModal && !isMobile ? `<button id="modal-cancel-btn" class="ghost-icon-btn" type="button" aria-label="${tHtml("Tutup")}">✕</button>` : ""}
@@ -12093,6 +12111,15 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
         });
       });
     });
+    document.querySelector("#direct-clear-chat-btn")?.addEventListener("click", () => {
+      directTopicsOpen = false;
+      void setModal({
+        kind: "clear-direct-chat",
+        providerId: activeDirectPid,
+        uuid: activeCueUuid,
+        displayName: activeDirectTarget.displayName,
+      });
+    });
   }
 
 
@@ -13554,6 +13581,13 @@ function bindEvents(state: ManagerSnapshot, provider: ProviderInfo): void {
     } else if (currentModal.kind === "delete-group") {
       await setModal({ kind: "none" });
       await callCommand("delete_group_chat", { groupId: currentModal.group.id });
+    } else if (currentModal.kind === "clear-direct-chat") {
+      await setModal({ kind: "none" });
+      directTopicsOpen = false;
+      await callCommand("delete_direct_chat", {
+        providerId: currentModal.providerId,
+        uuid: currentModal.uuid,
+      });
     } else if (currentModal.kind === "proxy-pool") {
       if (currentModal.saving) return;
       const lines = currentModal.proxiesDraft
