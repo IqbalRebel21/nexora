@@ -4265,7 +4265,7 @@ function renderModal(state: ManagerSnapshot, provider: ProviderInfo): string {
             <span>${tHtml("Versi: {0}", escapeHtml(appVersion))}</span>
           </div>
           <div class="community-tip-box">${escapeHtml(info?.aboutText || t("Rebel 21 Agent adalah rebrand dari Nexora, fork dari proyek open source multi-agent-account-manager oleh ldjx7, berlisensi Apache-2.0. Dimodifikasi untuk Nexora Paper: tambah provider ChatGPT, Claude, Meta AI, Grok, Perplexity, Copilot, Poe, DeepSeek, WhatsApp, WhatsApp Bisnis, Telegram, Instagram, Facebook, TikTok, X dan bahasa Indonesia."))}</div>
-          <button id="community-open-origin-btn" class="btn mini-test-btn" data-open-url="${escapeHtml(originUrl)}" type="button">${tHtml("Proyek asal")}</button>
+          <button id="community-open-origin-btn" class="btn mini-test-btn" data-open-url="${escapeHtml(originUrl)}" type="button">Project By RengLaep</button>
           ${info?.updatedAt ? `<div class="modal-hint">${tHtml("Diperbarui: {0}", escapeHtml(info.updatedAt))}</div>` : ""}
           <div class="modal-footer">
             <button id="community-open-telegram-btn" class="btn primary" data-open-url="${escapeHtml(telegramUrl)}" type="button">${tHtml("Gabung grup Telegram")}</button>
