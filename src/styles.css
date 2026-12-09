@@ -8761,7 +8761,7 @@ body,
 
 .community-qr-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   justify-items: center;
   align-items: start;
   gap: 12px;
@@ -8801,10 +8801,16 @@ body,
   font-size: 12px;
   font-weight: 600;
   color: var(--text-sub);
+  line-height: 1.45;
+  min-height: calc(2 * 1.45em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .community-qr-frame {
   width: 100%;
+  aspect-ratio: 1 / 1;
   box-sizing: border-box;
   overflow: hidden;
   display: flex;
