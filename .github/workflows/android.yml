@@ -8,6 +8,14 @@ on:
         type: boolean
         default: true
         required: false
+      apk_target:
+        description: "APK target: universal (4 arsitektur) atau arm64 saja"
+        type: choice
+        options:
+          - universal
+          - arm64
+        default: universal
+        required: false
 
 permissions:
   contents: write
@@ -46,9 +54,16 @@ jobs:
       - run: npm run tauri -- android init --ci --skip-targets-install
       - name: Build release APK
         run: |
+          if [ "${{ inputs.apk_target }}" = "arm64" ]; then
+            echo "APK_NAME=rebel-21-agent-v1.1.1-arm64.apk" >> "$GITHUB_ENV"
+            BUILD_ARGS="--target aarch64-linux-android"
+          else
+            echo "APK_NAME=rebel-21-agent-v1.1.1.apk" >> "$GITHUB_ENV"
+            BUILD_ARGS=""
+          fi
           ok=0
           for attempt in 1 2 3; do
-            if npm run tauri -- android build --apk --ci; then
+            if npm run tauri -- android build --apk --ci $BUILD_ARGS; then
               ok=1
               break
             fi
@@ -70,26 +85,28 @@ jobs:
           keystore="$RUNNER_TEMP/android-release.keystore"
           trap 'rm -f "$keystore"' EXIT
           printf %s "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          unsigned_apk=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -n 1)
+          : "${unsigned_apk:?No unsigned APK found}"
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
             --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
             --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
-            --out "$RUNNER_TEMP/rebel-21-agent-v1.1.1.apk" \
-            src-tauri/gen/android/app/build/outputs/apk/universal/release/*-unsigned.apk
+            --out "$RUNNER_TEMP/$APK_NAME" \
+            "$unsigned_apk"
       - name: Verify APK signature
-        run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose "$RUNNER_TEMP/rebel-21-agent-v1.1.1.apk"'
+        run: '"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose "$RUNNER_TEMP/$APK_NAME"'
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
           name: rebel-21-agent-apk
-          path: ${{ runner.temp }}/rebel-21-agent-v1.1.1.apk
+          path: ${{ runner.temp }}/rebel-21-agent-v1.1.1*.apk
       - name: Publish release
         if: inputs.publish_release == true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "v1.1.1" >/dev/null 2>&1; then
-            gh release upload "v1.1.1" "$RUNNER_TEMP/rebel-21-agent-v1.1.1.apk" --clobber
+            gh release upload "v1.1.1" "$RUNNER_TEMP"/rebel-21-agent-v1.1.1*.apk --clobber
             gh release edit "v1.1.1" --title "Rebel 21 Agent v1.1.1"
           else
-            gh release create "v1.1.1" "$RUNNER_TEMP/rebel-21-agent-v1.1.1.apk" --title "Rebel 21 Agent v1.1.1" --notes "Rebel 21 Agent v1.1.1 — rebrand dari Nexora (fork multi-agent-account-manager), untuk pengguna Indonesia."
+            gh release create "v1.1.1" "$RUNNER_TEMP"/rebel-21-agent-v1.1.1*.apk --title "Rebel 21 Agent v1.1.1" --notes "Rebel 21 Agent v1.1.1 — rebrand dari Nexora (fork multi-agent-account-manager), untuk pengguna Indonesia."
           fi
