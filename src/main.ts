@@ -433,7 +433,7 @@ const directAttachedFiles: Record<string, DirectDraftAttachment[]> = {};
 type ProviderLogoSpec = { src: string; fullBleed: boolean; monoDark?: boolean };
 
 const PROVIDER_LOGOS: Record<string, ProviderLogoSpec> = {
-  muse: { src: "/logos/muse.png", fullBleed: true },
+  muse: { src: "/logos/muse.svg", fullBleed: true },
   chatgpt: { src: "/logos/chatgpt.svg", fullBleed: true },
   claude: { src: "/logos/claude.svg", fullBleed: true },
   "meta-ai": { src: "/logos/meta-ai.svg", fullBleed: true },
@@ -449,7 +449,7 @@ const PROVIDER_LOGOS: Record<string, ProviderLogoSpec> = {
   facebook: { src: "/logos/facebook.svg", fullBleed: true },
   tiktok: { src: "/logos/tiktok.svg", fullBleed: true },
   x: { src: "/logos/x.svg", fullBleed: true },
-  dot: { src: "/logos/dot.png", fullBleed: false },
+  dot: { src: "/logos/dot.svg", fullBleed: false },
 };
 
 // Rebel 21 Agent brand refresh: provider chips (swap colors here for the v3 redesign).
@@ -3236,7 +3236,7 @@ function resolveAccountAvatarUrl(
   acc?: { providerId?: string; avatarUrl?: string | null } | null
 ): string | undefined {
   if (acc?.avatarUrl) return acc.avatarUrl;
-  if (acc?.providerId === "dot") return "/logos/dot.png";
+  if (acc?.providerId === "dot") return "/logos/dot.svg";
   return undefined;
 }
 
