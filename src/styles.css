@@ -11648,3 +11648,854 @@ body {
 :root[data-style="simpel"] .modal-select {
   background: #101010;
 }
+
+/* =====================================================================
+   Rebel 21 Agent — restyle mirip aplikasi Muse (2026-12)
+   Tata letak bersih & minimal: permukaan netral, satu aksen tenang,
+   avatar bundar, gelembung membulat, composer pill, tombol kirim
+   bundar, dan tombol "Bersihkan obrolan" berlabel teks yang jelas.
+   Branding tetap Rebel 21 Agent; gaya tema (simpel/teal/pixel/kertas)
+   tetap dihormati lewat variabel warna masing-masing.
+   ===================================================================== */
+
+/* --- Palet: desktop (wx) netral + aksen teal tenang --- */
+.desktop-shell.wx-desktop {
+  --wx-rail-bg: #f7f7f8;
+  --wx-rail-icon: #65656b;
+  --wx-rail-hover: rgba(0, 0, 0, 0.05);
+  --wx-rail-hover-text: #17171a;
+  --wx-rail-active: #0d9488;
+  --wx-rail-divider: #e8e8ea;
+  --wx-list-bg: #ffffff;
+  --wx-list-hover: #f3f4f6;
+  --wx-list-active: #e8f4f1;
+  --wx-stage-bg: #ffffff;
+  --wx-header-bg: #ffffff;
+  --wx-drawer-bg: #fbfbfc;
+  --wx-composer-bg: #ffffff;
+  --wx-card-bg: #ffffff;
+  --wx-input-bg: #f3f4f6;
+  --wx-border: #e8e8ea;
+  --wx-bubble-user: #e3f2ef;
+  --wx-bubble-user-text: #0c2b27;
+  --wx-bubble-ai: #f3f4f6;
+  --wx-accent: #0d9488;
+  --wx-accent-hover: #0f766e;
+  --wx-text: #17171a;
+  --wx-text-sub: #65656b;
+  --wx-text-muted: #9a9aa0;
+}
+:root[data-theme="dark"] .desktop-shell.wx-desktop {
+  --wx-rail-bg: #101012;
+  --wx-rail-icon: #a1a1aa;
+  --wx-rail-hover: rgba(255, 255, 255, 0.06);
+  --wx-rail-hover-text: #ffffff;
+  --wx-rail-active: #2dd4bf;
+  --wx-rail-divider: rgba(255, 255, 255, 0.08);
+  --wx-list-bg: #17171a;
+  --wx-list-hover: #1f1f23;
+  --wx-list-active: #17332f;
+  --wx-stage-bg: #131315;
+  --wx-header-bg: #17171a;
+  --wx-drawer-bg: #17171a;
+  --wx-composer-bg: #131315;
+  --wx-card-bg: #1e1e21;
+  --wx-input-bg: #232327;
+  --wx-border: rgba(255, 255, 255, 0.08);
+  --wx-bubble-user: #173f3a;
+  --wx-bubble-user-text: #d7f5ee;
+  --wx-bubble-ai: #232327;
+  --wx-accent: #2dd4bf;
+  --wx-accent-hover: #5eead4;
+  --wx-text: #f2f2f4;
+  --wx-text-sub: #a1a1aa;
+  --wx-text-muted: #71717a;
+}
+
+/* --- Palet: mobile dasar netral + aksen teal tenang --- */
+.wx-mobile {
+  --wx-mob-bg: #ffffff;
+  --wx-mob-bar: #ffffff;
+  --wx-mob-surface: #ffffff;
+  --wx-mob-hover: #f3f4f6;
+  --wx-mob-active: #e8f4f1;
+  --wx-mob-divider: #e8e8ea;
+  --wx-mob-search-bg: #f3f4f6;
+  --wx-mob-text: #17171a;
+  --wx-mob-sub: #65656b;
+  --wx-mob-muted: #9a9aa0;
+  --wx-mob-accent: #0d9488;
+  --wx-mob-bubble-user: #e3f2ef;
+  --wx-mob-bubble-user-text: #0c2b27;
+  --wx-mob-bubble-ai: #f3f4f6;
+  --wx-mob-composer-bg: #ffffff;
+}
+:root[data-theme="dark"] .wx-mobile {
+  --wx-mob-bg: #131315;
+  --wx-mob-bar: #17171a;
+  --wx-mob-surface: #17171a;
+  --wx-mob-hover: #1f1f23;
+  --wx-mob-active: #17332f;
+  --wx-mob-divider: rgba(255, 255, 255, 0.08);
+  --wx-mob-search-bg: #232327;
+  --wx-mob-text: #f2f2f4;
+  --wx-mob-sub: #a1a1aa;
+  --wx-mob-muted: #71717a;
+  --wx-mob-accent: #2dd4bf;
+  --wx-mob-bubble-user: #173f3a;
+  --wx-mob-bubble-user-text: #d7f5ee;
+  --wx-mob-bubble-ai: #232327;
+  --wx-mob-composer-bg: #131315;
+}
+
+/* --- Gaya simpel (default): aksen hijau neon -> teal tenang --- */
+:root[data-style="simpel"] {
+  --brand-gradient: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+  --on-primary: #04211d;
+  --radius-card: 16px;
+  --list-bg: #17171a;
+  --stage-bg: #131315;
+  --card-hover: #1f1f23;
+  --card-active: #17332f;
+  --card-active-border: #2dd4bf;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --online: #2dd4bf;
+}
+:root[data-style="simpel"] .wx-mobile {
+  --wx-mob-bg: #131315;
+  --wx-mob-bar: #17171a;
+  --wx-mob-surface: #17171a;
+  --wx-mob-hover: #1f1f23;
+  --wx-mob-active: #17332f;
+  --wx-mob-divider: rgba(255, 255, 255, 0.08);
+  --wx-mob-search-bg: #232327;
+  --wx-mob-accent: #2dd4bf;
+  --wx-mob-bubble-user: #173f3a;
+  --wx-mob-bubble-user-text: #d7f5ee;
+  --wx-mob-bubble-ai: #232327;
+  --wx-mob-composer-bg: #131315;
+}
+:root[data-style="teal"] {
+  --on-primary: #04211d;
+  --primary-hover: #5eead4;
+}
+:root[data-style="teal"] .wx-mobile {
+  --wx-mob-bubble-user: #173f3a;
+  --wx-mob-bubble-user-text: #d7f5ee;
+}
+
+/* --- Header chat: avatar bundar + nama, bersih & minimal --- */
+.cue-direct-header-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cue-direct-header-avatar > img,
+.cue-direct-header-avatar > .cue-direct-logo,
+.cue-direct-header-avatar > .cue-direct-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+  display: block;
+}
+.cue-direct-header-avatar .wx-hdr-presence {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--wx-header-bg, var(--list-bg));
+  box-sizing: border-box;
+}
+.wx-mobile .cue-direct-header-avatar .wx-hdr-presence {
+  border-color: var(--wx-mob-bar);
+}
+.wx-hdr-presence.online {
+  background: var(--online, #10b981);
+}
+.cue-direct-name {
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.wx-mobile .cue-direct-name {
+  font-size: 16px;
+  color: var(--wx-mob-text);
+}
+.cue-direct-identity {
+  gap: 10px;
+}
+.wx-mobile .wx-mob-chat-header,
+.wx-mobile .wx-mob-group-header {
+  background: var(--wx-mob-bar);
+  border-bottom: 1px solid var(--wx-mob-divider);
+  padding: 10px 12px;
+}
+.wx-desktop .group-chat-header {
+  background: var(--wx-header-bg);
+  border-bottom: 1px solid var(--wx-border);
+}
+
+/* Tombol header berbentuk pill lembut */
+.wx-hdr-btn,
+.wx-drawer-corner-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--wx-border);
+  background: var(--wx-card-bg);
+  color: var(--wx-text-sub);
+  font-size: 12.5px;
+  font-weight: 560;
+  gap: 6px;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.wx-mobile .wx-hdr-btn {
+  background: var(--wx-mob-surface);
+  border-color: var(--wx-mob-divider);
+  color: var(--wx-mob-sub);
+}
+.wx-hdr-btn.icon-only,
+.wx-drawer-corner-btn {
+  width: 32px;
+  padding: 0;
+}
+.wx-hdr-btn:hover,
+.wx-hdr-btn.active,
+.wx-drawer-corner-btn:hover,
+.wx-drawer-corner-btn.active {
+  color: var(--wx-accent);
+  border-color: var(--wx-accent);
+}
+.wx-mobile .wx-hdr-btn:hover,
+.wx-mobile .wx-hdr-btn.active {
+  color: var(--wx-mob-accent);
+  border-color: var(--wx-mob-accent);
+}
+.wx-hdr-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Tombol Bersihkan obrolan: berlabel teks, selalu terlihat jelas */
+.clear-chat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+  background: var(--danger-soft);
+}
+.clear-chat-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.clear-chat-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wx-mobile .clear-chat-btn {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+  background: var(--danger-soft);
+}
+.wx-mobile .clear-chat-btn:hover:not(:disabled),
+.wx-mobile .clear-chat-btn:active:not(:disabled) {
+  color: #ffffff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+/* Baris aksi header mobile boleh membungkus agar tombol tidak tersembunyi */
+.wx-mobile .wx-mob-hdr-ops {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 6px;
+}
+.mobile-shell .group-header-actions {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 6px;
+}
+
+/* Segmen mode Langsung/Web berbentuk pill */
+.wx-mode-seg {
+  border-radius: 999px;
+  padding: 2px;
+}
+.wx-mode-opt {
+  border-radius: 999px;
+}
+.wx-mode-opt.active {
+  background: var(--wx-card-bg);
+  color: var(--wx-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.wx-stage-mode-pill,
+.wx-stage-quota-pill,
+.wx-stage-route-pill {
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.wx-stage-mode-pill.webview {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* --- Area pesan & gelembung chat --- */
+.group-messages {
+  background: var(--stage-bg);
+  padding: 20px 18px;
+  gap: 16px;
+}
+.wx-mobile .group-messages {
+  background: var(--wx-mob-bg);
+  padding: 16px 14px;
+  gap: 14px;
+}
+.group-msg {
+  gap: 9px;
+  max-width: 86%;
+}
+.wx-mobile .group-msg {
+  max-width: 88%;
+}
+.group-bubble {
+  border-radius: 19px;
+  padding: 10px 15px;
+  font-size: 14px;
+  line-height: 1.58;
+  box-shadow: none;
+}
+.wx-mobile .group-bubble {
+  font-size: 14.5px;
+  padding: 10px 14px;
+}
+.group-bubble.user {
+  background: var(--wx-bubble-user, var(--primary-soft));
+  color: var(--wx-bubble-user-text, var(--text-main));
+  border: none;
+  border-bottom-right-radius: 6px;
+  box-shadow: none;
+}
+.wx-mobile .group-msg.user .group-bubble {
+  background: var(--wx-mob-bubble-user);
+  color: var(--wx-mob-bubble-user-text);
+  border: none;
+  border-bottom-right-radius: 6px;
+}
+.group-bubble.assistant {
+  background: var(--wx-bubble-ai, var(--card-hover));
+  color: var(--text-main);
+  border: none;
+  border-bottom-left-radius: 6px;
+}
+.wx-mobile .group-msg.assistant .group-bubble {
+  background: var(--wx-mob-bubble-ai);
+  color: var(--wx-mob-text);
+  border: none;
+  border-bottom-left-radius: 6px;
+}
+.cue-direct-stage .group-msg-avatar,
+.cue-direct-modal .group-msg-avatar,
+.group-msg-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.group-msg-avatar img,
+.group-msg-avatar .cue-direct-avatar,
+.group-msg-avatar .cue-direct-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.chat-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  box-shadow: none;
+}
+.group-msg-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chat-time-divider span {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 560;
+}
+.group-empty-chat {
+  border: none;
+  background: transparent;
+  max-width: 420px;
+}
+.group-empty-title {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.group-empty-desc {
+  font-size: 13px;
+}
+
+/* --- Composer pill membulat penuh + tombol kirim bundar --- */
+.group-composer {
+  background: var(--stage-bg);
+  border-top: none;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.wx-mobile .group-composer {
+  background: var(--wx-mob-composer-bg);
+  border-top: none;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.group-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  background: var(--list-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: 5px 5px 5px 7px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wx-mobile .group-input-row {
+  background: var(--wx-mob-surface);
+  border-color: var(--wx-mob-divider);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.group-input-row:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.group-chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  max-height: 132px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  padding: 9px 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-main);
+  outline: none;
+  resize: none;
+}
+.wx-mobile .group-chat-input {
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  color: var(--wx-mob-text);
+}
+.group-chat-input:focus {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.group-chat-input::placeholder {
+  color: var(--text-muted);
+}
+.direct-attach-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 19px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.direct-attach-btn:hover:not(:disabled) {
+  background: var(--card-hover);
+  color: var(--primary);
+}
+.wx-mobile .direct-attach-btn {
+  color: var(--wx-mob-sub);
+}
+.wx-mobile .direct-attach-btn:hover:not(:disabled) {
+  background: var(--wx-mob-hover);
+  color: var(--wx-mob-accent);
+}
+.group-send-btn.send-icon-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary, #ffffff);
+  box-shadow: none;
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.wx-mobile .group-send-btn.primary,
+.wx-mobile .btn.primary {
+  background: var(--wx-mob-accent);
+  border-color: var(--wx-mob-accent);
+  color: var(--on-primary, #ffffff);
+}
+.group-send-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#cue-direct-stop-btn.group-send-btn {
+  height: 38px;
+  border-radius: 999px;
+  padding: 0 16px;
+}
+.direct-attach-chip {
+  border-radius: 999px;
+}
+
+/* --- Daftar kontak/agen: baris bersih, avatar bundar --- */
+.wx-mobile .wx-mob-chat-list {
+  background: var(--wx-mob-surface);
+  border-top: none;
+  border-bottom: none;
+}
+.wx-mobile .wx-mob-chat-row {
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--wx-mob-surface);
+}
+.wx-mobile .wx-mob-chat-row + .wx-mob-chat-row::after {
+  left: 76px;
+  background: var(--wx-mob-divider);
+}
+.wx-mobile .wx-mob-chat-row .wx-chat-avatar {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+}
+.wx-mobile .wx-mob-chat-row .wx-chat-name {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.wx-mobile .wx-mob-chat-row .wx-chat-preview {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.wx-mobile .wx-mob-chat-row .wx-chat-time {
+  font-size: 11.5px;
+}
+.wx-contact-row,
+.wx-desktop .wx-contact-row.account-row {
+  gap: 11px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  margin: 1px 8px;
+}
+.wx-chat-avatar,
+.wx-contact-avatar {
+  border-radius: 50%;
+}
+.wx-contact-row .wx-chat-avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+.avatar,
+.avatar-wrap .avatar,
+.avatar-wrap img,
+.wx-chat-avatar img,
+.wx-avatar-img {
+  border-radius: 50%;
+}
+.wx-group-avatar {
+  background: var(--brand-gradient);
+}
+.wx-brand-tag {
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.wx-brand-tag.proto,
+.wx-brand-tag.group {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.lightweight-pill {
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 650;
+}
+
+/* --- Navigasi bawah & rail --- */
+.wx-mobile .mobile-bottom-nav {
+  background: var(--wx-mob-bar);
+  border-top: 1px solid var(--wx-mob-divider);
+}
+.wx-mobile .mobile-bottom-nav .mobile-tab.active,
+.wx-mobile .mobile-tab.active {
+  color: var(--wx-mob-accent);
+}
+.wx-rail-btn.active,
+.wx-rail-util-btn.active {
+  color: var(--wx-rail-active);
+}
+
+/* --- Tombol umum & modal konfirmasi --- */
+.btn {
+  border-radius: 999px;
+  height: 34px;
+  padding: 0 16px;
+  font-weight: 600;
+  background: var(--card-hover);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+.btn:hover:not(:disabled) {
+  background: var(--card-active);
+}
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+.modal-card {
+  border-radius: 20px;
+  padding: 20px;
+  gap: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+.modal-title {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.modal-desc {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.modal-footer {
+  gap: 8px;
+}
+.modal-footer .btn {
+  height: 38px;
+  padding: 0 20px;
+}
+
+/* --- Bar pencarian dalam obrolan berbentuk pill --- */
+.chat-search-bar {
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--stage-bg);
+  border-bottom: 1px solid var(--border);
+}
+.chat-search-input {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-hover);
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--text-main);
+  outline: none;
+}
+.chat-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* --- Perbaikan hasil cek screenshot restyle --- */
+.mobile-shell .chat-user-avatar,
+.wx-desktop .chat-user-avatar {
+  border-radius: 50%;
+}
+.group-input-row .direct-attach-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.group-input-row .direct-attach-btn:hover:not(:disabled) {
+  background: var(--card-hover);
+}
+.wx-mobile .group-input-row .direct-attach-btn:hover:not(:disabled) {
+  background: var(--wx-mob-hover);
+}
+:root[data-theme="dark"] .chat-time-divider span {
+  background: transparent;
+}
+.wx-chat-top .wx-brand-tag,
+.wx-contact-name-row .wx-brand-tag {
+  max-width: 160px;
+}
+.mobile-chat-back-btn {
+  border-radius: 50%;
+}
+@media (max-width: 380px) {
+  .wx-mobile .wx-hdr-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .wx-mobile .wx-hdr-btn.icon-only {
+    width: 30px;
+    padding: 0;
+  }
+  .wx-mobile .wx-mob-hdr-ops {
+    gap: 5px;
+  }
+}
+
+/* Tombol lampiran/template harus ghost, kalahkan aturan .btn tema gelap */
+:root[data-theme] .group-input-row .btn.direct-attach-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+:root[data-theme] .group-input-row .btn.direct-attach-btn:hover:not(:disabled) {
+  background: var(--card-hover);
+}
+:root[data-theme] .wx-mobile .group-input-row .btn.direct-attach-btn:hover:not(:disabled) {
+  background: var(--wx-mob-hover);
+}
+/* Tombol Bersihkan versi .btn (desktop) tetap merah lembut di tema gelap */
+:root[data-theme] .btn.clear-chat-btn {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+  color: var(--danger);
+}
+:root[data-theme] .btn.clear-chat-btn:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+@media (max-width: 380px) {
+  .wx-mobile .wx-hdr-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .wx-mobile .wx-hdr-btn.icon-only {
+    width: 28px;
+    padding: 0;
+  }
+  .wx-mobile .wx-mob-hdr-ops {
+    gap: 4px;
+  }
+}
+
+/* --- Perbaikan desktop hasil cek screenshot --- */
+.wx-desktop .group-header-actions .btn,
+.wx-desktop .cue-direct-actions .btn {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  border-radius: 999px;
+}
+:root[data-theme] .wx-desktop .cue-direct-actions .btn,
+:root[data-theme] .wx-desktop .group-header-actions .btn {
+  background: var(--wx-card-bg);
+  border-color: var(--wx-border);
+  color: var(--wx-text-sub);
+}
+:root[data-theme] .wx-desktop .cue-direct-actions .btn.clear-chat-btn {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 38%, transparent);
+  color: var(--danger);
+}
+:root[data-theme] .wx-desktop .cue-direct-actions .btn.clear-chat-btn:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+:root[data-theme] .group-composer .group-input-row .btn.direct-attach-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+:root[data-theme] .group-composer .group-input-row .btn.direct-attach-btn:hover:not(:disabled) {
+  background: var(--card-hover);
+}
+.wx-desktop .chat-user-avatar {
+  background: var(--brand-gradient);
+}
+.wx-pane-toggle-btn.active {
+  color: var(--wx-accent);
+}
+.wx-desktop .wx-chat-name {
+  flex: 0 0 auto;
+  max-width: 104px;
+}
+.wx-desktop .wx-chat-top .wx-brand-tag {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 92px;
+}
+.wx-desktop .group-chat-input {
+  height: 42px;
+}
+
+.wx-desktop .cue-direct-identity .cue-direct-name {
+  flex: 0 0 auto;
+  max-width: 220px;
+}
+
+.wx-desktop .group-header-actions .btn,
+.wx-desktop .cue-direct-actions .btn {
+  padding: 0 11px;
+  font-size: 12px;
+}
+.wx-desktop .cue-direct-identity {
+  gap: 7px;
+}
+.wx-desktop .wx-mode-opt {
+  padding: 3px 9px;
+  font-size: 11.5px;
+}
+.wx-desktop .cue-direct-header-avatar,
+.wx-desktop .cue-direct-header-avatar > img,
+.wx-desktop .cue-direct-header-avatar > .cue-direct-logo,
+.wx-desktop .cue-direct-header-avatar > .cue-direct-avatar {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}

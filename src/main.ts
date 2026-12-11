@@ -556,6 +556,7 @@ const EXTERNAL_AGENT_PRESETS: Array<{
 const ICON_REFRESH = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>`;
 const ICON_EDIT = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
 const ICON_TRASH = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
+const ICON_SEND = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`;
 const ICON_USER_PLUS = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>`;
 const ICON_UPDATE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 const ICON_SETTINGS = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
@@ -7172,7 +7173,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
     ? t("Lampirkan gambar, file, atau kode (maks. 3, masing-masing 8 MB)")
     : t("Lampirkan teks atau kode (maks. 3 file, masing-masing 60 KB)");
   const inputPlaceholder = isMobile
-    ? t("Kirim pesan ke {0}…", cfg.displayName)
+    ? t("Kirim pesan…")
     : supportsBinaryUpload
       ? t("Kirim pesan ke {0} (seret file atau tempel gambar. Enter mengirim, Shift+Enter baris baru.)", cfg.displayName)
       : t("Kirim pesan ke {0} (seret file teks/kode. Enter mengirim, Shift+Enter baris baru.)", cfg.displayName);
@@ -7219,7 +7220,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
       <div class="group-chat-header cue-direct-header wx-direct-header" data-wx-drag="1">
         <div class="cue-direct-identity wx-direct-ident" data-wx-drag="1">
           ${renderDesktopPaneToggleGroup()}
-          ${cfg.presenceDotHtml ?? ""}
+          <span class="cue-direct-header-avatar">${cfg.avatarHtml}${cfg.presenceDotHtml ?? ""}</span>
           <span class="cue-direct-name">${escapeHtml(cfg.displayName)}</span>
           ${cfg.modeSegHtml ?? cfg.badgeHtml}
           ${cfg.quotaPillHtml ?? ""}
@@ -7229,7 +7230,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
           <button id="direct-export-md-btn" class="btn" type="button" title="${tHtml("Ekspor sebagai Markdown")}" ${allMessages.length === 0 ? "disabled" : ""}>${ICON_EXPORT}</button>
           ${hasTopics ? `<div class="direct-topics-wrap"><button id="direct-topics-toggle-btn" class="btn ${directTopicsOpen ? "primary" : ""}" type="button" title="${tHtml("Ganti topik")}">${ICON_HISTORY}<span>${tHtml("Topik ({0})", archivedTopics.length)}</span></button>${topicsPopoverHtml}</div>` : ""}
           <button id="cue-direct-new-topic-btn" class="btn" type="button" ${!canNewTopic || cueStageBusy ? "disabled" : ""}>${tHtml("Obrolan baru")}</button>
-          <button id="direct-clear-chat-btn" class="btn" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${tHtml("Bersihkan obrolan")}</button>
+          <button id="direct-clear-chat-btn" class="btn clear-chat-btn" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${ICON_TRASH}<span>${tHtml("Bersihkan obrolan")}</span></button>
           ${cfg.extraHeaderActionsHtml}
           ${cfg.logoutBtnHtml ?? ""}
         </div>
@@ -7240,7 +7241,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
       <div class="group-chat-header cue-direct-header wx-mob-chat-header">
         <div class="cue-direct-identity wx-mob-direct-ident">
           ${isMobile && cfg.isModal ? `<button id="modal-cancel-btn" class="ghost-icon-btn mobile-chat-back-btn" type="button" aria-label="${tHtml("Kembali")}">←</button>` : ""}
-          ${cfg.presenceDotHtml ?? ""}
+          <span class="cue-direct-header-avatar">${cfg.avatarHtml}${cfg.presenceDotHtml ?? ""}</span>
           <div class="cue-direct-title-col">
             <div class="cue-direct-title-row">
               <span class="cue-direct-name">${escapeHtml(cfg.displayName)}</span>
@@ -7253,7 +7254,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
           <button id="direct-search-toggle-btn" class="wx-hdr-btn icon-only ${directSearchOpen ? "active" : ""}" type="button" title="${tHtml("Cari di obrolan ini")}">${ICON_SEARCH}</button>
           ${hasTopics ? `<div class="direct-topics-wrap"><button id="direct-topics-toggle-btn" class="wx-hdr-btn ${directTopicsOpen ? "active" : ""}" type="button" title="${tHtml("Topik sebelumnya")}">${tHtml("Topik ({0})", archivedTopics.length)}</button>${topicsPopoverHtml}</div>` : ""}
           <button id="cue-direct-new-topic-btn" class="wx-hdr-btn" type="button" ${!canNewTopic || cueStageBusy ? "disabled" : ""}>${tHtml("Obrolan baru")}</button>
-          <button id="direct-clear-chat-btn" class="wx-hdr-btn icon-only" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${ICON_TRASH}</button>
+          <button id="direct-clear-chat-btn" class="wx-hdr-btn clear-chat-btn" type="button" title="${tHtml("Bersihkan obrolan")}" ${!canClearDirect || cueStageBusy ? "disabled" : ""}>${ICON_TRASH}<span>${tHtml("Bersihkan obrolan")}</span></button>
           ${cfg.extraHeaderActionsHtml}
           ${cfg.logoutBtnHtml ?? ""}
           ${cfg.isModal && !isMobile ? `<button id="modal-cancel-btn" class="ghost-icon-btn" type="button" aria-label="${tHtml("Tutup")}">✕</button>` : ""}
@@ -7294,7 +7295,7 @@ function renderDirectChatShell(state: ManagerSnapshot, cfg: DirectShellConfig): 
           ${
             hasBusyMsg
               ? `<button id="cue-direct-stop-btn" class="btn danger-outline group-send-btn" type="button" data-stop-msg-id="${escapeHtml(allMessages.slice().reverse().find((m) => m.status === "sending" || m.status === "streaming" || m.status === "queued")?.id ?? "")}">${tHtml("Berhenti")}</button>`
-              : `<button id="cue-direct-send-btn" class="btn primary group-send-btn" type="button" ${cueDirectSending ? "disabled" : ""}>${cueDirectSending ? t("Mengirim…") : t("Kirim")}</button>`
+              : `<button id="cue-direct-send-btn" class="btn primary group-send-btn send-icon-btn" type="button" title="${tHtml("Kirim")}" aria-label="${tHtml("Kirim")}" ${cueDirectSending ? "disabled" : ""}>${ICON_SEND}</button>`
           }
         </div>
       </div>
@@ -8675,7 +8676,7 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
               maxlength="4000"
               placeholder="${isMobilePlatform(state.platform) ? t("Kirim pesan ke grup. Pakai @ untuk anggota atau / untuk prompt…") : t("Masukkan pesan. Pakai @ untuk anggota, / untuk prompt, Enter untuk mengirim, Shift+Enter untuk baris baru.")}"
             >${escapeHtml(draftVal)}</textarea>
-            <button id="group-send-btn" class="btn primary group-send-btn" type="button" ${groupSending ? "disabled" : ""}>${groupSending ? t("Mengirim…") : t("Kirim")}</button>
+            <button id="group-send-btn" class="btn primary group-send-btn send-icon-btn" type="button" title="${tHtml("Kirim")}" aria-label="${tHtml("Kirim")}" ${groupSending ? "disabled" : ""}>${ICON_SEND}</button>
           </div>
         </div>
       </div>
